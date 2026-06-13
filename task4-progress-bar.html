@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 4 — Прогресс-бар</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 32px;
+      border: 1px solid #999;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f1f1;
+    }
+
+    #progress-bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #4caf50, #8bc34a);
+      color: #fff;
+      line-height: 32px;
+      text-align: center;
+      transition: width 0.3s ease;
+    }
+
+    #status {
+      margin-top: 16px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <h1>Прогресс-бар асинхронной задачи</h1>
+  <p>Задача выполняется 5 секунд, прогресс обновляется каждую секунду.</p>
+
+  <div class="progress-container">
+    <div id="progress-bar">0%</div>
+  </div>
+  <div id="status">Выполнение...</div>
+
+  <script>
+    const progressBar = document.getElementById('progress-bar');
+    const statusText = document.getElementById('status');
+
+    let progress = 0;
+
+    const intervalId = setInterval(() => {
+      progress += 20;
+      progressBar.style.width = `${progress}%`;
+      progressBar.textContent = `${progress}%`;
+
+      if (progress === 100) {
+        clearInterval(intervalId);
+        statusText.textContent = 'Готово!';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
