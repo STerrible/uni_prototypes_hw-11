@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 5 — Игра с таймерами</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    #message {
+      min-height: 24px;
+      margin: 16px 0;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <h1>Игра на скорость реакции</h1>
+  <p id="message">Нажмите кнопку «Старт», чтобы начать игру.</p>
+  <button id="start-button">Старт</button>
+  <button id="reaction-button" disabled>Нажми меня</button>
+
+  <script>
+    const message = document.getElementById('message');
+    const startButton = document.getElementById('start-button');
+    const reactionButton = document.getElementById('reaction-button');
+
+    let activatedAt = 0;
+
+    startButton.addEventListener('click', () => {
+      startButton.disabled = true;
+      reactionButton.disabled = true;
+      message.textContent = 'Нажмите кнопку через 3 секунды. Ждите активации...';
+
+      const randomDelay = Math.floor(Math.random() * 5000) + 1000;
+
+      setTimeout(() => {
+        reactionButton.disabled = false;
+        activatedAt = Date.now();
+        message.textContent = 'Кнопка активна! Нажмите как можно быстрее.';
+      }, randomDelay);
+    });
+
+    reactionButton.addEventListener('click', () => {
+      const reactionTime = Date.now() - activatedAt;
+      message.textContent = `Ваш результат: ${reactionTime} мс.`;
+      reactionButton.disabled = true;
+      startButton.disabled = false;
+    });
+  </script>
+</body>
+</html>
